@@ -17,6 +17,22 @@ class Palette:
     def __getitem__(self, number: int) -> ColorTriplet:
         return ColorTriplet(*self._colors[number])
 
+    def index(self, color: tuple[int, int, int], start: int = 0) -> int | None:
+        """Find the index of an exact color match in the palette.
+
+        Args:
+            color (tuple[int, int, int]): RGB components in range 0 to 255.
+            start (int): Index to start searching from.
+
+        Returns:
+            int | None: Index of the exact match, or None if the color is
+                not in the palette.
+        """
+        try:
+            return self._colors.index(color, start)
+        except ValueError:
+            return None
+
     def __rich__(self) -> "Table":
         from rich.color import Color
         from rich.style import Style
