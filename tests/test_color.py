@@ -177,6 +177,23 @@ def test_downgrade() -> None:
     )
 
 
+def test_downgrade_exact_eight_bit_match() -> None:
+    # Colors already present in the 256-color palette should downgrade to
+    # their exact palette entry, rather than a nearby approximation.
+    for hex_color, number in [
+        ("#5f5f5f", 59),
+        ("#878787", 102),
+        ("#afafaf", 145),
+        ("#d7d7d7", 188),
+        ("#eeeeee", 255),
+    ]:
+        downgraded = Color.parse(hex_color).downgrade(ColorSystem.EIGHT_BIT)
+        assert downgraded == Color(hex_color, ColorType.EIGHT_BIT, number, None)
+        assert tuple(downgraded.get_truecolor()) == tuple(
+            Color.parse(hex_color).get_truecolor()
+        )
+
+
 def test_parse_rgb_hex() -> None:
     assert parse_rgb_hex("aabbcc") == ColorTriplet(0xAA, 0xBB, 0xCC)
 
