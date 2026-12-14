@@ -518,6 +518,11 @@ class Color(NamedTuple):
         # Convert to 8-bit color from truecolor color
         if system == ColorSystem.EIGHT_BIT and self.system == ColorSystem.TRUECOLOR:
             assert self.triplet is not None
+            # Preserve colors that the 256-color palette can display exactly.
+            # Start after the standard colors, which duplicate some entries.
+            exact_match = EIGHT_BIT_PALETTE.index(self.triplet, 16)
+            if exact_match is not None:
+                return Color(self.name, ColorType.EIGHT_BIT, number=exact_match)
             _h, l, s = rgb_to_hls(*self.triplet.normalized)
             # If saturation is under 15% assume it is grayscale
             if s < 0.15:
